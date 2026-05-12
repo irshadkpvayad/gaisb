@@ -1,0 +1,193 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "profilePicture": { "type": "string" },
+        "bio": { "type": "string" },
+        "joinedDate": { "type": "number" },
+        "role": { "type": "string" },
+        "totalPosts": { "type": "number" },
+        "totalComments": { "type": "number" },
+        "rating": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" }
+      },
+      "required": ["uid", "name", "email", "joinedDate", "role"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Blog categories",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "slug": { "type": "string" },
+        "imageUrl": { "type": "string" }
+      },
+      "required": ["name", "slug"]
+    },
+    "Subcategory": {
+      "title": "Subcategory",
+      "description": "Blog subcategories",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string" },
+        "name": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "required": ["categoryId", "name", "slug"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Blog posts",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "content": { "type": "string" },
+        "authorId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategoryId": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "publishDate": { "type": "number" },
+        "lastUpdated": { "type": "number" },
+        "viewsCount": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "status": { "type": "string" },
+        "isFeatured": { "type": "boolean" },
+        "isPinned": { "type": "boolean" },
+        "readTime": { "type": "number" }
+      },
+      "required": ["title", "content", "authorId", "categoryId", "publishDate", "status"]
+    },
+    "PostRequest": {
+      "title": "PostRequest",
+      "description": "User requested blog posts",
+      "type": "object",
+      "properties": {
+        "requesterId": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "content": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "subcategoryId": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["requesterId", "title", "content", "categoryId", "status", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Post comments",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" },
+        "likesCount": { "type": "number" },
+        "parentId": { "type": "string" },
+        "isReported": { "type": "boolean" }
+      },
+      "required": ["postId", "authorId", "content", "createdAt"]
+    },
+    "Follower": {
+      "title": "Follower",
+      "description": "User followers relation",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["followerId", "followingId", "createdAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User bookmarked posts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "Rating": {
+      "title": "Rating",
+      "description": "Author ratings",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "userId": { "type": "string" },
+        "score": { "type": "number" }
+      },
+      "required": ["authorId", "userId", "score"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notifications",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "link": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["userId", "type", "message", "isRead", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profiles."
+    },
+    "categories/{categoryId}": {
+      "schema": "Category",
+      "description": "Stores blog categories."
+    },
+    "subcategories/{subcategoryId}": {
+      "schema": "Subcategory",
+      "description": "Stores blog subcategories."
+    },
+    "posts/{postId}": {
+      "schema": "Post",
+      "description": "Stores blog posts."
+    },
+    "requests/{requestId}": {
+      "schema": "PostRequest",
+      "description": "Stores user requested posts."
+    },
+    "comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Stores comments."
+    },
+    "followers/{followerId}": {
+      "schema": "Follower",
+      "description": "Stores follower relations."
+    },
+    "bookmarks/{bookmarkId}": {
+      "schema": "Bookmark",
+      "description": "Stores bookmarked posts."
+    },
+    "ratings/{ratingId}": {
+      "schema": "Rating",
+      "description": "Stores user ratings."
+    },
+    "notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Stores user notifications."
+    }
+  }
+}
